@@ -1,4 +1,4 @@
-import { AudioWorkletNodeSynthesizer, disableLogging, LogLevel, type ISequencer } from 'js-synthesizer';
+import { AudioWorkletNodeSynthesizer, LogLevel, type ISequencer } from 'js-synthesizer';
 import { applyProgramGain } from './sf2Gain';
 
 // FluidSynth-backed audio adapter, shaped to match the subset of the legacy
@@ -108,15 +108,15 @@ const loadPlugin = async (): Promise<void> => {
 		await audioCtx.audioWorklet.addModule(assetUrl(LIBFLUIDSYNTH_FILE));
 		await audioCtx.audioWorklet.addModule(assetUrl(WORKLET_FILE));
 
-		// The bundled libfluidsynth stubs fluid_stat/fluid_file_test and logs an error
-		// for every probe; suppress those non-fatal errors in the worklet console.
-		disableLogging(LogLevel.Error);
 		synth = new AudioWorkletNodeSynthesizer();
 		synth.init(audioCtx.sampleRate);
 
 		// createAudioNode MUST be called before any other synth method.
 		const node = synth.createAudioNode(audioCtx);
 		node.connect(audioCtx.destination);
+		// The bundled libfluidsynth stubs fluid_stat/fluid_file_test and logs an error
+		// for every probe; suppress those non-fatal errors inside the worklet.
+		(synth as unknown as { _handleLoggingChanged(level: number): void })._handleLoggingChanged(LogLevel.Error);
 
 		const sfontBuffer = await (await fetch(assetUrl(SOUNDFONT_FILE))).arrayBuffer();
 		// Balance the GM presets in memory (piano/strings); gm.sf3 stays stock.
