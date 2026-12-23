@@ -1,4 +1,5 @@
 import { AudioWorkletNodeSynthesizer, type ISequencer } from 'js-synthesizer';
+import { applyProgramGain } from './sf2Gain';
 
 // FluidSynth-backed audio adapter, shaped to match the subset of the legacy
 // MIDI.js `MidiAudio` API that Player.svelte uses (empty / loadPlugin / noteOn /
@@ -115,7 +116,8 @@ const loadPlugin = async (): Promise<void> => {
 		node.connect(audioCtx.destination);
 
 		const sfontBuffer = await (await fetch(assetUrl(SOUNDFONT_FILE))).arrayBuffer();
-		await synth.loadSFont(sfontBuffer);
+		// Balance the GM presets in memory (piano/strings); gm.sf3 stays stock.
+		await synth.loadSFont(applyProgramGain(sfontBuffer));
 
 		seq = await synth.createSequencer();
 		await seq.registerSynthesizer(synth);
