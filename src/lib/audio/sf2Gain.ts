@@ -17,8 +17,8 @@ export const FLUIDSYNTH_ATTENUATION_SCALE = 0.4;
 /** Target loudness trim per GM program (bank 0), in dB. Tune here. */
 export const PROGRAM_GAIN_DB: Record<number, number> = {
 	0: 4, 1: 4, 2: 4, 3: 4,					// acoustic / grand pianos
-	40: -6.2, 41: -6.2, 42: -6.2, 43: -6.2, 44: -6.2, 45: -6.2,	// violin, viola, cello, contrabass, tremolo, pizzicato
-	48: -6.2, 49: -6.2, 50: -6.2, 51: -6.2,	// string ensembles / synth strings
+	40: -9.2, 41: -9.2, 42: -9.2, 43: -9.2, 44: -9.2, 45: -9.2,	// violin, viola, cello, contrabass, tremolo, pizzicato
+	48: -9.2, 49: -9.2, 50: -9.2, 51: -9.2,	// string ensembles / synth strings
 };
 
 const GEN_INITIAL_ATTENUATION = 48;
