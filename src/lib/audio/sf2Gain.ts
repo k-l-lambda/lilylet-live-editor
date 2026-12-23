@@ -17,7 +17,9 @@ export const FLUIDSYNTH_ATTENUATION_SCALE = 0.4;
 /** Target loudness trim per GM program (bank 0), in dB. Tune here. */
 export const PROGRAM_GAIN_DB: Record<number, number> = {
 	0: 4, 1: 4, 2: 4, 3: 4,					// acoustic / grand pianos
+	11: 10,					// vibraphone
 	40: -9.2, 41: -9.2, 42: -9.2, 43: -9.2, 44: -9.2, 45: -9.2,	// violin, viola, cello, contrabass, tremolo, pizzicato
+	46: 6,					// harp
 	48: -9.2, 49: -9.2, 50: -9.2, 51: -9.2,	// string ensembles / synth strings
 };
 
@@ -103,7 +105,7 @@ export const applyProgramGain = (
 				if (genOff + 4 > pdta.pgen + pdta.pgenSize) break;
 				if (view.getUint16(genOff, true) !== GEN_INITIAL_ATTENUATION) continue;
 				const amount = view.getInt16(genOff + 2, true);
-				view.setInt16(genOff + 2, Math.max(0, Math.min(1440, amount + deltaCb)), true);
+				view.setInt16(genOff + 2, Math.max(-1440, Math.min(1440, amount + deltaCb)), true);
 			}
 		}
 	}
